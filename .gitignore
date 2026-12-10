@@ -1,0 +1,33 @@
+# Byte-compiled / cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales y gestores de paquetes
+venv/
+env/
+ENV/
+.venv/
+.conda/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Jupyter Notebook / checkpoints
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Variables de entorno y credenciales
+.env
+.env.*
+*.pem
+*.key
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
