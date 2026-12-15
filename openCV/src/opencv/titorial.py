@@ -48,25 +48,36 @@ def _(mo):
 @app.cell
 def _():
     import numpy as np
-    import cv2 as cv
+    import marimo as mo
+    from pathlib import Path
 
-    imaxe1 = cv.imread("imaxes/photo2.png")
-    type(imaxe1)
-    return cv, imaxe1, np
+
+    ruta = Path("imaxes/photo2.png").resolve()
+    print("Directorio actual (cwd):", Path.cwd())
+    print("Ruta resuelta:", ruta)
+    print("¿Existe?:", ruta.exists())
+
+    return mo, np
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""Para ler unha imaxe utilízase [imread](https://docs.opencv.org/4.x/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56).""")
+    return
 
 
 @app.cell
 def _():
-    import marimo as mo
-    return (mo,)
+    import cv2 as cv
+    imaxe1 = cv.imread("imaxes/photo2.png")
+    type(imaxe1)
+    return cv, imaxe1
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(
         r"""
-    Para ler unha imaxe utilízase [imread](https://docs.opencv.org/4.x/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56).
-
     OpenCV-python traballa con numpy, as imaxes lidas son de tipo ndarray... se pode aplicar todo o que sabes de numpy
 
     Unha imaxe vai a estar composta de planos de colores do mesmo tamaño. Todos van a ter alto, ancho e o color en compoñentes BGR (ollo non RGB)
@@ -78,12 +89,18 @@ def _(mo):
 
 
 @app.cell
-def _(imaxe1, mo):
+def _():
+    return
+
+
+@app.cell
+def _(imaxe1):
     from matplotlib import pyplot as plt
 
     plt.imshow(imaxe1)
     plt.title('Imaxe1')
-    mo.ui.matplotlib(plt.gca())
+    # mo.ui.matplotlib(plt.gca()) -> no funciona
+    plt.gca()
     # plt.show()
     return (plt,)
 
@@ -176,11 +193,12 @@ def _(mo):
 
 
 @app.cell
-def _(imaxe2, mo, plt):
+def _(imaxe2, plt):
     recorte = imaxe2[350:800,250:400]
     plt.imshow(recorte,cmap='gray', vmin=0, vmax=255)
     plt.title('Un recorte de imaxe2')
-    mo.ui.matplotlib(plt.gca())
+    plt.gca()
+
     return (recorte,)
 
 
@@ -199,12 +217,12 @@ def _(mo):
 
 
 @app.cell
-def _(imaxe2, mo, plt, recorte):
+def _(imaxe2, plt, recorte):
     imaxe3 = imaxe2.copy()
     imaxe3[350:800,450:600] = recorte
     plt.imshow(imaxe3,cmap='gray', vmin=0, vmax=255)
     plt.title('Copiando anacos')
-    mo.ui.matplotlib(plt.gca())
+    plt.gca()
     return
 
 
@@ -221,12 +239,12 @@ def _(mo):
 
 
 @app.cell
-def _(cv, imaxe2, mo, plt):
+def _(cv, imaxe2, plt):
     constant= cv.copyMakeBorder(imaxe2,50,50,50,50,cv.BORDER_CONSTANT,value=255)
 
     plt.imshow(constant,cmap='gray', vmin=0, vmax=255)
     plt.title('Engadindo borde anacos')
-    mo.ui.matplotlib(plt.gca())
+    plt.gca()
     return (constant,)
 
 
@@ -266,7 +284,7 @@ def _(cv, imaxe1, mo, plt):
     escalado1 = cv.resize(imaxe1,None,fx=2, fy=2, interpolation = cv.INTER_CUBIC)
     plt.imshow(escalado1)
     plt.title('Imaxe o dobre de grande')
-    mo.ui.matplotlib(plt.gca())
+    plt.gca()
     mo.md(
 
     f"""
@@ -274,7 +292,7 @@ def _(cv, imaxe1, mo, plt):
 
       Tamaño escalado {escalado1.shape[0]} x {escalado1.shape[1]}
 
-      {mo.as_html(plt.gca())}
+      {plt.gca()}
       """
     )
     return (escalado1,)
@@ -683,7 +701,7 @@ def _(mo):
 
 
 @app.cell
-def _(cv, letraJ, mo, np, plt):
+def _(cv, letraJ, np, plt):
     letraJPuntos = cv.imread('imaxes/letter_j_puntos.png',0)
     letraJHuecos = cv.imread('imaxes/letter_j_huecos.png',0)
     kernel1_3x3 = np.ones((3,3),np.uint8)
@@ -720,7 +738,7 @@ def _(cv, letraJ, mo, np, plt):
     plt.subplot(3,3,9),plt.imshow(gradient2),plt.title('Gradiente 5x5')
     plt.xticks([]), plt.yticks([])
     # plt.show()
-    mo.ui.matplotlib(plt.gca())
+    plt.gca()
     return kernel1_3x3, kernel2_5x5, opening1
 
 
