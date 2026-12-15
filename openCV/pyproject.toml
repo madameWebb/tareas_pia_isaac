@@ -1,0 +1,18 @@
+[project]
+name = "opencv"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "marimo>=0.25.2",
+    "matplotlib>=3.11.2",
+    "opencv-python>=5.0.0.93",
+]
+
+[project.scripts]
+opencv = "opencv:main"
+
+[build-system]
+requires = ["uv_build>=0.13.3,<0.14.0"]
+build-backend = "uv_build"
